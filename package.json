@@ -1,0 +1,25 @@
+{
+  "name": "phaser-ventana",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Window management and composable interfaces for Phaser 4 WebGL games, laid out with Clay.",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./rendering": {
+      "types": "./dist/types/rendering.d.ts",
+      "import": "./dist/rendering.js"
+    }
+  },
+  "files": ["dist", "src/clay/build.ts", "src/clay/clay.h", "src/clay/layout.c", "THIRD_PARTY_NOTICES.md"],
+  "scripts": {
+    "build": "bun build.ts && bun run --bun tsc -p tsconfig.json",
+    "build:clay": "bun src/clay/build.ts"
+  },
+  "peerDependencies": {
+    "phaser": "4.3.0"
+  }
+}

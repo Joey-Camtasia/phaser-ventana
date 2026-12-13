@@ -1,0 +1,10 @@
+import type { Bounds, VentanaBatch } from './Batch.js';
+export declare const NO_WINDOW_BURN = -100;
+export declare const WINDOW_BURN_DURATION = 650;
+export declare const WINDOW_BURN_MARGIN = 128;
+export declare function windowBurnFront(height: number, remaining: number): number;
+export declare function windowBurnIntensity(height: number, front: number): number;
+export declare function burnRemaining(progress: number, revealing: boolean): number;
+export declare function burnRevealProgress(height: number, front: number): number;
+export declare function paintWindowBurn(batch: VentanaBatch, bounds: Bounds, front: number, progress: number, revealing: boolean): void;
+export declare const WINDOW_BURN_SHADER = "\nfloat burnGrain(float cell) {\n    return fract(sin(cell * 127.1 + 17.3) * 43758.5453);\n}\n\nfloat burnNoise(float x) {\n    float cell = floor(x), f = fract(x);\n    return mix(burnGrain(cell), burnGrain(cell + 1.0), f * f * (3.0 - 2.0 * f));\n}\n\nfloat burnDistance(vec2 position, float front) {\n    float ragged = (burnNoise(position.x * 0.039 + front * 0.034) - 0.5) * 26.0;\n    ragged += (burnNoise(position.x * 0.17 - front * 0.054) - 0.5) * 12.0;\n    return front + ragged - position.y;\n}\n\nfloat burnCoverage(vec2 position, float front) {\n    return smoothstep(-1.2, 0.8, burnDistance(position, front));\n}\n";
